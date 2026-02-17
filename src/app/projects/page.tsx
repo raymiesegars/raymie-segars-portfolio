@@ -25,6 +25,7 @@ import { ThreejsIcon } from "@/components/ui/AboutIcons/ThreejsIcon";
 import { NeonDBIcon } from "@/components/ui/AboutIcons/NeonDBIcon";
 import { SupabaseIcon } from "@/components/ui/AboutIcons/SupabaseIcon";
 import { ReactThreeFiberIcon } from "@/components/ui/AboutIcons/ReactThreeFiberIcon";
+import { TypeScriptIcon } from "@/components/ui/AboutIcons/TypeScriptIcon";
 
 interface Project {
   id: string;
@@ -46,6 +47,30 @@ interface Technology {
 }
 
 const projects: Project[] = [
+  {
+    id: "cod-zombies-tracker",
+    title: "CoD Zombies Tracker",
+    description:
+      "Free, open-source CoD Zombies progress tracker: step-by-step Easter egg guides for every Treyarch map, high-round and challenge leaderboards, Find Group (LFG), achievements/XP/ranks, and proof-backed run logging. No ads, no paywalls.",
+    technologies: [
+      { name: "Next.js" },
+      { name: "React" },
+      { name: "TypeScript" },
+      { name: "Tailwind" },
+      { name: "PostgreSQL" },
+      { name: "Supabase" },
+      { name: "Vercel" },
+      { name: "Zod" },
+    ],
+    imageUrl: "/codzombiestracker.png",
+    detailPageUrl: "/projects/cod-zombies-tracker",
+    backgroundColor: "#6B0F0F88",
+    isOriginal: true,
+    isTutorial: false,
+    isClientWork: false,
+    isDeprecated: false,
+    completeness: 100,
+  },
   {
     id: "3d-sailing-environment",
     title: "3D Sailing Environment",
@@ -299,6 +324,8 @@ const getTechnologyIcon = (name: string) => {
       return <NodeIcon />;
     case "Next.js":
       return <NextIcon />;
+    case "TypeScript":
+      return <TypeScriptIcon />;
     case "Clerk":
       return <ClerkIcon />;
     case "Zod":

@@ -45,6 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // Project pages
     {
+      url: `${baseUrl}/projects/cod-zombies-tracker`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/projects/3d-sailing-environment`,
       lastModified: currentDate,
       changeFrequency: 'monthly',
