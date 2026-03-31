@@ -81,12 +81,16 @@ export async function POST(req: Request) {
 
     const trimmedHistory = incomingMessages.slice(-16);
 
+    const historyMessages: ChatCompletionMessageParam[] = trimmedHistory.map(
+      (m) =>
+        m.role === "assistant"
+          ? { role: "assistant", content: m.content }
+          : { role: "user", content: m.content },
+    );
+
     const messages: ChatCompletionMessageParam[] = [
       { role: "system", content: SYSTEM_PROMPT },
-      ...trimmedHistory.map((m) => ({
-        role: m.role === "assistant" ? "assistant" : "user",
-        content: m.content,
-      })),
+      ...historyMessages,
     ];
 
     const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
