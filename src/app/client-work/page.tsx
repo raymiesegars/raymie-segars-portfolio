@@ -26,8 +26,8 @@ export const metadata = {
     "web developer Asheville",
     "North Carolina web developer",
     "AI developer",
-    "LangChain developer",
-    "vector database developer",
+    "AI chatbot developer",
+    "OpenAI chatbot developer",
     "RAG systems developer",
     "OpenAI integration",
     "3D web developer",
@@ -96,15 +96,15 @@ export default function ClientWorkPage() {
         </p>
         <ul className="list-inside list-disc space-y-2 leading-7">
           <li><strong>AI Text & Voice Generation:</strong> Integrating OpenAI APIs for text generation and voice synthesis</li>
-          <li><strong>RAG Systems:</strong> Building Retrieval Augmented Generation systems using LangChain for intelligent, context-aware AI applications</li>
-          <li><strong>Vector Databases:</strong> Working with vector databases (Astra DB, Pinecone) for semantic search and similarity matching</li>
+          <li><strong>RAG Systems:</strong> Building retrieval-augmented workflows for intelligent, context-aware AI applications</li>
+          <li><strong>Semantic Retrieval:</strong> Designing reliable context pipelines that reduce hallucinations and improve response quality</li>
           <li><strong>AI Video Generation:</strong> Built a lip syncing app using AI video generation technologies</li>
           <li><strong>AI-Powered Chatbots:</strong> Creating intelligent chatbots with RAG capabilities that can answer questions and provide relevant information</li>
           <li><strong>Embeddings & Semantic Search:</strong> Implementing embedding models and semantic search for enhanced AI functionality</li>
         </ul>
         <p className="leading-7 pt-2">
-          This website features a custom AI chatbot that demonstrates my RAG implementation, using vector 
-          databases and LangChain to provide intelligent, context-aware responses about my work and experience.
+          This website features a custom OpenAI-powered chatbot that demonstrates my AI integration approach
+          with strong prompt design and context control to provide reliable responses about my work and experience.
         </p>
       </section>
 

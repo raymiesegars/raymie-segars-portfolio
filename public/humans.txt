@@ -9,7 +9,7 @@ Next.js: https://nextjs.org/
 React: https://react.dev/
 Three.js: https://threejs.org/
 OpenAI: https://openai.com/
-LangChain: https://www.langchain.com/
+OpenAI Platform: https://platform.openai.com/
 
 /* SITE */
 Last update: 2026/01/27

@@ -25,9 +25,6 @@ import { NeonDBIcon } from "./ui/AboutIcons/NeonDBIcon";
 import { ReactThreeFiberIcon } from "./ui/AboutIcons/ReactThreeFiberIcon";
 import { TypeScriptIcon } from "./ui/AboutIcons/TypeScriptIcon";
 import { OpenAIIcon } from "./ui/AboutIcons/OpenAIIcon";
-import { LangChainIcon } from "./ui/AboutIcons/LangChainIcon";
-import { AstraDBIcon } from "./ui/AboutIcons/AstraDBIcon";
-import { UpstashIcon } from "./ui/AboutIcons/UpstashIcon";
 
 interface Technology {
   name: string;
@@ -43,22 +40,10 @@ const technologiesAI = [
     backgroundColor: "#10A37F21",
   },
   {
-    name: "LangChain",
-    Icon: LangChainIcon,
-    url: "https://www.langchain.com/",
-    backgroundColor: "#00000021",
-  },
-  {
-    name: "Astra DB",
-    Icon: AstraDBIcon,
-    url: "https://www.datastax.com/products/datastax-astra",
-    backgroundColor: "#C1262F21",
-  },
-  {
-    name: "Upstash Redis",
-    Icon: UpstashIcon,
-    url: "https://upstash.com/",
-    backgroundColor: "#00E9A321",
+    name: "AI Integration",
+    Icon: OpenAIIcon,
+    url: "https://platform.openai.com/docs/overview",
+    backgroundColor: "#10A37F21",
   },
 ];
 
@@ -229,8 +214,8 @@ export default function Technologies() {
         <div>
           <H3 className="mb-3 text-lg font-semibold">AI & Machine Learning</H3>
           <p className="mb-4 text-sm text-muted-foreground">
-            Experience with AI text generation, voice synthesis, vector databases for semantic search, 
-            and RAG (Retrieval Augmented Generation) systems. Built AI-powered chatbots and a lip syncing 
+            Experience with AI text generation, voice synthesis, semantic retrieval patterns,
+            and RAG-style systems. Built AI-powered chatbots and a lip syncing
             app using AI video generation.
           </p>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">

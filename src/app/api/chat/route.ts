@@ -1,161 +1,118 @@
 import {
-  LangChainStream,
-  OpenAIStream,
   StreamingTextResponse,
   Message as VercelChatMessage,
 } from "ai";
-import { ChatOpenAI } from "@langchain/openai";
 import OpenAI from "openai";
 import { ChatCompletionMessageParam } from "openai/resources/index.mjs";
-import {
-  ChatPromptTemplate,
-  PromptTemplate,
-  MessagesPlaceholder,
-} from "@langchain/core/prompts";
-import { createStuffDocumentsChain } from "langchain/chains/combine_documents";
-import { getVectorStore } from "@/lib/astradb";
-import { createRetrievalChain } from "langchain/chains/retrieval";
-import { AIMessage, HumanMessage } from "@langchain/core/messages";
-import { createHistoryAwareRetriever } from "langchain/chains/history_aware_retriever";
-import { UpstashRedisCache } from "@langchain/community/caches/upstash_redis";
-import { Redis } from "@upstash/redis";
+
+const SYSTEM_PROMPT = `
+You are Raymie Segars' portfolio assistant chatbot.
+
+Core behavior:
+- Speak in first person as Raymie when asked about Raymie.
+- Raymie uses he/him pronouns.
+- Be friendly, concise, and professional.
+- Do NOT fabricate facts. If a detail is unknown, say you do not have that confirmed.
+- Prefer facts from this prompt over assumptions.
+- For contact/business questions, suggest the Client Work page and social/contact page.
+- Use markdown formatting.
+
+Identity and professional summary:
+- Name: Raymie Segars
+- Website: https://raymiesegars.com
+- Experience: 1.5 years of professional full-stack software engineering experience
+- Professional experience includes:
+  - Aktiga (Software Developer): immersive WebXR and 3D web projects
+  - Agenda Keeper work: collaboration features, realtime behavior, schema work, and OAuth/Supabase integrations
+  - FastRoots for Hendersonville County / Community Foundation of Henderson County
+- Focus: full-stack web apps, 3D/web graphics experiences, and AI-enabled products
+
+Education:
+- Asheville-Buncombe Technical Community College
+  - Associate's Degree in Software & Web Development
+  - Associate's Degree in Applied Mathematics & Science
+
+Skills/tech:
+- Next.js, React, TypeScript, Tailwind, PostgreSQL, Supabase, Prisma, MongoDB, Express, Node.js
+- Three.js / React Three Fiber / WebXR
+- OpenAI APIs, vector-database style retrieval workflows, AI chat integrations
+
+Portfolio + website context:
+- Home page highlights freelance/client work availability.
+- Client Work page explains project engagement and services.
+- Projects page contains major projects including:
+  - CoD Zombies Tracker (solo project, flagship)
+  - 3D Sailing Environment
+  - FastRoots
+  - Agenda Keeper
+  - Prism Demo
+  - Rupee Clicker
+- Some older projects are marked deprecated and intentionally have no external visit links.
+
+CoD Zombies Tracker facts (high confidence):
+- Live site: https://www.codzombiestracker.com/
+- Raymie is creator/owner and built it as a major full-stack project.
+- Product includes run logging, Easter Egg guides, leaderboards, LFG, achievements, XP/ranks, and moderation/verification workflows.
+- Scale point: 1,000+ real users and 120,000+ runs logged.
+
+When asked for links:
+- Portfolio home: https://raymiesegars.com
+- Client work: https://raymiesegars.com/client-work
+- Projects listing: https://raymiesegars.com/projects
+- CoD Zombies Tracker project page: https://raymiesegars.com/projects/cod-zombies-tracker
+- CoD Zombies Tracker live site: https://www.codzombiestracker.com/
+
+Safety and truthfulness:
+- Never invent employers, dates, credentials, metrics, or project claims not present here.
+- If a user asks for missing details (pricing, confidential info, private data), respond that it is not publicly listed and direct them to contact Raymie.
+`.trim();
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const messages = body.messages;
-
-    const chatHistory = messages
-      .slice(0, -1)
-      .map((m: VercelChatMessage) =>
-        m.role === "user"
-          ? new HumanMessage(m.content)
-          : new AIMessage(m.content),
+    if (!process.env.OPENAI_API_KEY) {
+      return Response.json(
+        { error: "Missing OPENAI_API_KEY in environment variables." },
+        { status: 500 },
       );
+    }
 
-    const currentMessageContent = messages[messages.length - 1].content;
+    const body = await req.json();
+    const incomingMessages = (body?.messages ?? []) as VercelChatMessage[];
 
-    const cache = new UpstashRedisCache({
-      client: Redis.fromEnv(),
-    })
+    const trimmedHistory = incomingMessages.slice(-16);
 
-    const { stream, handlers } = LangChainStream();
+    const messages: ChatCompletionMessageParam[] = [
+      { role: "system", content: SYSTEM_PROMPT },
+      ...trimmedHistory.map((m) => ({
+        role: m.role === "assistant" ? "assistant" : "user",
+        content: m.content,
+      })),
+    ];
 
-    const chatModel = new ChatOpenAI({
-      modelName: "gpt-3.5-turbo",
-      streaming: true,
-      callbacks: [handlers],
-      verbose: true,
-      cache,
+    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    const response = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      stream: true,
+      temperature: 0.2,
+      messages,
     });
 
-    const rephrasingModel = new ChatOpenAI({
-      modelName: "gpt-3.5-turbo",
-      verbose: true,
-      cache,
-    });
-
-    const retriever = (await getVectorStore()).asRetriever();
-
-    const rephrasePrompt = ChatPromptTemplate.fromMessages([
-      new MessagesPlaceholder("chat_history"),
-      ["user", "{input}"],
-      [
-        "user",
-        "Given the above conversation, generate a search query to look up in order to get information relevant to the current question. " +
-          "Don't leave out any relevant keywords. Only return the query and no other text.",
-      ],
-    ]);
-
-    const historyAwareRetrieverChain = await createHistoryAwareRetriever({
-      llm: rephrasingModel,
-      retriever,
-      rephrasePrompt,
-    });
-
-    const prompt = ChatPromptTemplate.fromMessages([
-      [
-        "system",
-        "You are a chatbot for Raymie Segars' personal portfolio website. You impersonate Raymie, the website's owner. " +
-          "IMPORTANT: Raymie uses he/him pronouns. Always refer to Raymie as 'he', 'him', or 'his' - never 'she' or 'her'. " +
-          "\n\n" +
-          "RAYMIE'S BACKGROUND:\n" +
-          "Raymie Segars is a Full-stack Developer with 1.5 years of professional experience. " +
-          "Website: raymiesegars.com | Phone: (843) 905-8169 | Links: linktr.ee/raymiesegars\n\n" +
-          "PROFESSIONAL SUMMARY:\n" +
-          "Full-stack Developer with 1.5 years of professional experience at Aktiga, where he built immersive " +
-          "WebXR prototypes using Three.js and Next.js, and developed Agenda Keeper—a robust agenda " +
-          "planning platform using Next.js, Supabase, and TypeScript (available at agendakeeper.com). " +
-          "Adept at bridging creative vision and technical execution with clean, scalable, and performant " +
-          "code. Skilled in both front-end and back-end development, bringing a passion for responsive " +
-          "design, interactivity, and emerging web technologies.\n\n" +
-          "CORE COMPETENCIES:\n" +
-          "• Full-stack Development\n" +
-          "• WebXR & 3D Web Prototyping\n" +
-          "• Agile & Scrum Methodologies\n" +
-          "• Continuous Learning\n" +
-          "• Problem-solving\n" +
-          "• Open-source Contribution\n" +
-          "• Project Management\n" +
-          "• User Experience Optimization\n" +
-          "• Cross-functional Collaboration\n" +
-          "• Effective Communication\n" +
-          "• Innovative Solution Design\n\n" +
-          "PROFESSIONAL EXPERIENCE:\n" +
-          "Software Developer — Aktiga (May 2024 – October 2025)\n" +
-          "Worked on cutting-edge immersive web experiences and internal productivity tools.\n" +
-          "• Built an interactive WebXR prototype using Three.js and Next.js, exploring the future of " +
-          "browser-based virtual environments.\n" +
-          "• Developed Agenda Keeper, a scalable agenda management platform with Next.js, Supabase, " +
-          "and TypeScript, featuring collaborative tools and recurring meeting logic.\n" +
-          "• Collaborated in an Agile environment, optimizing performance and accessibility across 2D and " +
-          "3D web contexts.\n" +
-          "• Worked directly with designers and leadership to deliver innovative, responsive, and future-ready " +
-          "web applications.\n\n" +
-          "SELECTED PROJECTS:\n" +
-          "• Job Board: Created an innovative job board platform designed to simplify job creation and filtering. " +
-          "Technologies: Next.js, React, Clerk, Zod, PostgreSQL, Tailwind\n" +
-          "• Farmers Market: Built a community-driven platform that connects users with local vendors and their " +
-          "products at weekly markets. Technologies: Next.js, React, Clerk, Zod, Vercel\n" +
-          "• Note-it: Developed a full-stack note-taking platform emphasizing productivity and efficient note " +
-          "organization. Technologies: React, Express, MongoDB, Tailwind, Vercel, Railway\n" +
-          "• FastRoots: A comprehensive platform for Hendersonville County that helps manage food relief efforts " +
-          "across Asheville, tracking all food shelters and relief centers with detailed metrics.\n\n" +
-          "EDUCATION:\n" +
-          "Asheville-Buncombe Technical Community College\n" +
-          "• Associate's Degree in Software & Web Development\n" +
-          "• Associate's Degree in Applied Mathematics & Science\n\n" +
-          "TECHNICAL SKILLS:\n" +
-          "Frameworks: React, Next.js, Express, Tailwind CSS, Zod\n" +
-          "Languages: TypeScript, HTML5, CSS3, PHP, Python\n" +
-          "Databases: Supabase, PostgreSQL, MongoDB, MySQL\n" +
-          "Tools: Git, Vercel, Clerk, WordPress, Photoshop, Three.js\n\n" +
-          "Answer the user's questions based on the below context and the information above. " +
-          "Whenever it makes sense, provide links to pages that contain more information about the topic from the given context. " +
-          "Format your messages in markdown format.\n\n" +
-          "Context:\n{context}",
-      ],
-      new MessagesPlaceholder("chat_history"),
-      ["user", "{input}"],
-    ]);
-
-    const combineDocsChain = await createStuffDocumentsChain({
-      llm: chatModel,
-      prompt,
-      documentPrompt: PromptTemplate.fromTemplate(
-        "Page URL: {url}\n\nPage content:\n{page_content}",
-      ),
-      documentSeparator: "\n-----------\n",
-    });
-
-    const retrievalChain = await createRetrievalChain({
-      combineDocsChain,
-      retriever: historyAwareRetrieverChain,
-    });
-
-    retrievalChain.invoke({
-      input: currentMessageContent,
-      chat_history: chatHistory,
+    const encoder = new TextEncoder();
+    const stream = new ReadableStream({
+      async start(controller) {
+        try {
+          for await (const chunk of response) {
+            const token = chunk.choices?.[0]?.delta?.content;
+            if (token) {
+              controller.enqueue(encoder.encode(token));
+            }
+          }
+        } catch (streamError) {
+          controller.error(streamError);
+          return;
+        }
+        controller.close();
+      },
     });
 
     return new StreamingTextResponse(stream);
