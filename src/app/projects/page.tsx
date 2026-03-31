@@ -51,7 +51,7 @@ const projects: Project[] = [
     id: "cod-zombies-tracker",
     title: "CoD Zombies Tracker",
     description:
-      "Free, open-source CoD Zombies progress tracker: step-by-step Easter egg guides for every Treyarch map, high-round and challenge leaderboards, Find Group (LFG), achievements/XP/ranks, and proof-backed run logging. No ads, no paywalls.",
+      "Free, open-source CoD Zombies progress tracker with 1,000+ real users and 120,000+ runs logged: Easter egg guides, high-round/challenge leaderboards, LFG, and achievements/XP. No ads, no paywalls.",
     technologies: [
       { name: "Next.js" },
       { name: "React" },
@@ -475,7 +475,21 @@ const ProjectsPage: FC = () => {
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       />
                     </div>
-                    <p className="mt-8 mb-0">{project.description}</p>
+                    <p className="mb-0 mt-8">{project.description}</p>
+                    {project.id === "cod-zombies-tracker" && (
+                      <div className="mt-4 flex items-center gap-2 rounded-md border border-border/70 bg-background/40 px-3 py-2">
+                        <Image
+                          src="/czt-logo.png"
+                          alt="CoD Zombies Tracker logo"
+                          width={24}
+                          height={24}
+                          className="h-6 w-6 rounded-sm object-contain"
+                        />
+                        <span className="text-xs font-medium text-muted-foreground">
+                          1,000+ users | 120,000+ runs logged
+                        </span>
+                      </div>
+                    )}
                   </div>
                   <div className="flex justify-between p-4">
                     <div className="flex flex-wrap gap-2">

@@ -13,16 +13,15 @@ export default function Home() {
   const [chatBoxOpen, setChatBoxOpen] = useState(false);
 
   return (
-    <main className="max-w-3xl space-y-16 bg-[url('/background.png')] bg-cover bg-center bg-no-repeat px-1 py-8">
-      <section className="grid grid-cols-1 items-center gap-8 sm:grid-cols-2">
-        <div className="space-y-3">
+    <main className="max-w-3xl space-y-8 bg-[url('/background.png')] bg-cover bg-center bg-no-repeat px-1 py-4">
+      <section className="grid grid-cols-1 items-center gap-5 sm:grid-cols-2">
+        <div className="space-y-2">
           <H1 className="text-center sm:text-start">
             Hi, I&apos;m Raymie 👋
           </H1>
-          <p className="text-center sm:text-start">
-            I&apos;m a full-stack developer from Asheville NC who enjoys
-            building web applications using new innovative frameworks and
-            technologies.
+          <p className="text-center text-sm sm:text-start sm:text-base">
+            Full-stack developer in Asheville, NC building modern web apps,
+            interactive 3D experiences, and AI-powered products.
           </p>
         </div>
         <div className="flex justify-center">
@@ -36,27 +35,51 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="space-y-3">
+      <section className="space-y-2">
         <div className="flex items-center gap-2 justify-center sm:justify-start">
           <Briefcase className="h-5 w-5 text-primary" />
           <H2 className="text-center sm:text-start">Available for Client Work</H2>
         </div>
-        <p className="text-center sm:text-start">
-          I&apos;m a freelance full-stack developer available to take on projects. 
-          Whether you need a custom web application, 3D web experience, or a complete 
-          full-stack solution, I can handle it solo from concept to deployment.{" "}
+        <p className="text-center text-sm sm:text-start sm:text-base">
+          Freelance full-stack developer available for custom web apps, 3D web,
+          and complete end-to-end builds.{" "}
           <Link href="/client-work" className="text-primary hover:underline font-semibold">
-            Learn more about hiring me
+            Hire me
           </Link>{" "}
-          or check out my{" "}
+          or view{" "}
           <Link href="/projects" className="text-primary hover:underline font-semibold">
-            portfolio
+            projects
           </Link>{" "}
-          to see examples of my work.
+          .
         </p>
       </section>
 
-      <section className="space-y-3 text-center">
+      <section className="rounded-xl border border-border bg-muted/30 p-3 sm:p-4">
+        <div className="flex flex-col items-center gap-3 text-center sm:flex-row sm:items-center sm:text-left">
+          <Image
+            src="/czt-logo.png"
+            alt="CoD Zombies Tracker logo"
+            width={58}
+            height={58}
+            className="h-12 w-12 rounded-md object-contain sm:h-14 sm:w-14"
+          />
+          <div className="space-y-1">
+            <H2 className="text-center sm:text-start">CoD Zombies Tracker</H2>
+            <p className="text-sm sm:text-base">
+              Proud creator and owner of{" "}
+              <Link
+                href="/projects/cod-zombies-tracker"
+                className="font-semibold text-primary hover:underline"
+              >
+                CoD Zombies Tracker
+              </Link>
+              . View the full case study.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="space-y-2 text-center">
         <div className="flex items-center gap-2 justify-center">
           <button
             onClick={() => setChatBoxOpen(true)}
@@ -67,7 +90,7 @@ export default function Home() {
           </button>
           <H2>Ask the chatbot anything about me</H2>
         </div>
-        <p>
+        <p className="text-sm sm:text-base">
           Click the{" "}
           <button
             onClick={() => setChatBoxOpen(true)}
@@ -76,10 +99,7 @@ export default function Home() {
           >
             <Bot className="inline-block h-5 w-5 cursor-pointer align-middle" />
           </button>{" "}
-          icon above or in the navigation bar to activate the AI chat. You can ask the chatbot any
-          question about me and it will find the relevant info on this
-          website. The bot can even provide links to pages you&apos;re looking
-          for.
+          icon above or in the navbar to open AI chat and ask anything about me.
         </p>
       </section>
       <AIChatBox open={chatBoxOpen} onClose={() => setChatBoxOpen(false)} />

@@ -3,11 +3,44 @@
 import { ClickHereIcon } from "@/components/ui/ClickHere";
 import { H1 } from "@/components/ui/H1";
 import { H2 } from "@/components/ui/H2";
+import Image from "next/image";
 
 export default function Page() {
   return (
-    <section className="max-w-3xl space-y-6">
-      <H1>CoD Zombies Tracker</H1>
+    <section className="max-w-4xl space-y-8">
+      <div className="rounded-xl border border-[#7f1d1d66] bg-[#7f1d1d20] p-5 sm:p-7">
+        <div className="mb-4 flex items-center gap-4">
+          <Image
+            src="/czt-logo.png"
+            alt="CoD Zombies Tracker logo"
+            width={68}
+            height={68}
+            className="h-16 w-16 rounded-md object-contain"
+          />
+          <div>
+            <H1>CoD Zombies Tracker</H1>
+            <p className="text-sm text-muted-foreground sm:text-base">
+              Free, open-source competitive Zombies platform with no ads or paywalls.
+            </p>
+            <p className="mt-1 text-xs font-medium text-muted-foreground sm:text-sm">
+              1,000+ real users and 120,000+ runs logged.
+            </p>
+          </div>
+        </div>
+
+        <div className="overflow-hidden rounded-lg border border-[#7f1d1d80] shadow-lg">
+          <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+            <iframe
+              src="https://www.youtube.com/embed/adrCg8Vp_OE"
+              title="CoD Zombies Tracker website walkthrough"
+              className="absolute left-0 top-0 h-full w-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </div>
       <hr className="border-muted" />
 
       <section className="flex flex-col space-y-3">
@@ -39,40 +72,52 @@ export default function Page() {
           </div>
         </div>
         <hr className="border-muted" />
-        <H2>About The Project</H2>
+        <H2>Overview</H2>
         <p className="leading-7">
-          CoD Zombies Tracker is a free, open-source progress tracker for Treyarch Call of Duty Zombies. Players had no single place to track progress across maps, follow step-by-step Easter egg guides, find teammates, and compete on leaderboards without ads or paywalls. This full-stack web app solves that with structured EE guides, proof-backed run logging, per-map leaderboards, Find Group (LFG) with in-app chat, and an achievement/XP/rank system.
+          I built CoD Zombies Tracker as a full-stack platform for competitive
+          Zombies players who wanted one place for progression, proof-backed
+          run logging, and leaderboards. It combines detailed map knowledge,
+          social matchmaking, and progression systems into a single experience.
         </p>
         <p className="leading-7">
-          Solo project: design, implementation, content (EE seed data), deployment, and maintenance. Open source, no ads, donation-supported via optional Ko-fi in the footer.
+          The platform is actively used in production with over 1,000 real
+          users and 120,000+ runs logged.
+        </p>
+        <p className="leading-7">
+          This is my strongest solo project: I handled architecture, data
+          modeling, API design, frontend implementation, moderation systems,
+          content seeding, deployment, and ongoing maintenance.
         </p>
       </section>
 
       <hr className="border-muted" />
 
       <section className="space-y-3">
-        <H2>Core Features</H2>
+        <H2>What It Does</H2>
         <ul className="list-inside list-disc space-y-1 pl-4 leading-7">
           <li>
-            <strong>Easter egg guides:</strong> Step-by-step guides for main quests, musical eggs, side eggs, and buildables across every Treyarch map (WAW through BO6/BO7). Users can check off steps and log full completions.
+            <strong>Easter Egg guides:</strong> Step-by-step guides for main
+            quests, music eggs, side eggs, and buildables across Treyarch maps.
           </li>
           <li>
-            <strong>Progress tracking:</strong> Log high rounds, challenge runs (No Downs, Pistol Only, Starting Room, etc.), and Easter egg completions. Everything rolls up into a profile with maps played, main EEs completed, average round, and achievement count.
+            <strong>Progress tracking:</strong> Log high rounds, challenge runs,
+            and Easter Egg completions with optional proof and completion time.
           </li>
           <li>
-            <strong>Leaderboards:</strong> Per-map leaderboards filtered by player count (Solo/Duo/Trio/Squad) and challenge type (Highest Round, No Downs, No Perks, etc.). See who&apos;s on top and where you rank.
+            <strong>Leaderboards:</strong> Per-map boards filtered by player
+            count and challenge type, plus verified-only variants.
           </li>
           <li>
-            <strong>Find Group (LFG):</strong> Create listings (map, optional main quest EE, desired player count, platform, Discord/Steam/Xbox). Browse and filter listings; message creators via in-app chat. Listings expire after 30 days.
+            <strong>Find Group:</strong> LFG listings with platform/player
+            count filters and listing-specific chat.
           </li>
           <li>
-            <strong>Achievements &amp; XP:</strong> Unlock achievements for round milestones, challenge completions, and Easter egg completions. Earn XP, level up, and display a rank (20 ranks from &quot;Outbreak Survivor&quot; to &quot;Aether Overlord&quot;). Rank icons on profiles and leaderboards.
+            <strong>Achievements + XP + ranks:</strong> Unlock progression
+            through milestones and challenge completions with 20 rank levels.
           </li>
           <li>
-            <strong>Proof-backed runs:</strong> Logs can include proof: YouTube or Twitch URL (embeddable), or screenshot. Optional completion time and notes.
-          </li>
-          <li>
-            <strong>User profiles:</strong> Public/private, stats (maps played, main EEs completed, average round, achievements), recent logs, achievement grid with filters. Google sign-in only; post-login redirect to dashboard; settings (username, display name, bio, avatar, privacy).
+            <strong>Social features:</strong> Public profiles, stats views,
+            notifications, and community coordination through LFG.
           </li>
         </ul>
       </section>
@@ -80,30 +125,33 @@ export default function Page() {
       <hr className="border-muted" />
 
       <section className="space-y-3">
-        <H2>Technical Highlights</H2>
+        <H2>Engineering Highlights</H2>
         <p className="leading-7">
-          Built with Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, Prisma ORM, PostgreSQL (Supabase), and Supabase Auth (Google OAuth). Hosted on Vercel. Key technical pieces:
+          Built with Next.js App Router, TypeScript, Prisma, PostgreSQL,
+          Supabase Auth, Tailwind, and Vercel. Major technical work included:
         </p>
         <ul className="list-inside list-disc space-y-1 pl-4 leading-7">
           <li>
-            Large, structured EE content: step-by-step seed data for many maps, with challenges and achievements linked per map.
+            Large structured content model for games/maps/challenges/Easter Eggs
+            with seed and migration tooling.
           </li>
           <li>
-            Achievement system that evaluates criteria (round milestones, challenge type, EE completion) and grants XP/level in one flow; newly unlocked achievements returned for XP toasts.
+            Verified progression pipeline with moderation-aware XP and rank
+            grants/revokes tied to verification state.
           </li>
           <li>
-            Find Group with listings and in-app messaging; only listing creator can edit/delete.
+            Scoped leaderboard/rank aggregation with caching and persisted
+            rollups for fast profile and leaderboard reads.
           </li>
           <li>
-            EE step check-off synced per user; one-time XP for main quest completion via step tracker.
+            Admin tooling and backfill scripts for safe production data repair,
+            balancing, and re-computation workflows.
           </li>
           <li>
-            20-tier rank system with custom rank icons; optional Supabase Storage for assets.
+            Retrieval-augmented in-app assistant integration with rate-limit and
+            abuse controls.
           </li>
         </ul>
-        <p className="leading-7">
-          Themed UI (dark, blood red / Element 115 accents, custom &quot;zombies&quot; font, optional TV-room background on home). Responsive layout, mobile-friendly nav and forms. SEO: metadata, Open Graph, Twitter cards, JSON-LD, canonical URLs, sitemap/robots. Custom domain (codzombiestracker.com).
-        </p>
       </section>
 
       <hr className="border-muted" />
@@ -111,7 +159,8 @@ export default function Page() {
       <section className="space-y-3">
         <H2>Tech Stack</H2>
         <p className="leading-7">
-          Next.js 14 (App Router, server components where used, API routes), TypeScript, React 18, Tailwind CSS, Framer Motion (animations), Lucide icons. Backend: Next.js API routes (serverless), Prisma ORM, PostgreSQL (Supabase). Auth: Supabase Auth (Google OAuth); session in cookies; custom &quot;Sign in with Google&quot; (no client-side Supabase auth UI). Zod used for validation. Hosting: Vercel; Supabase for DB + Auth.
+          Next.js (App Router), React, TypeScript, Prisma, PostgreSQL,
+          Supabase Auth, Tailwind CSS, Framer Motion, Zod, and OpenAI APIs.
         </p>
       </section>
 
@@ -121,10 +170,25 @@ export default function Page() {
         <H2>Links</H2>
         <ul className="list-inside list-disc space-y-1 pl-4 leading-7">
           <li>
-            <a href="https://www.codzombiestracker.com/" target="_blank" rel="noopener noreferrer" className="underline hover:no-underline">Live site</a>
+            <a
+              href="https://www.codzombiestracker.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:no-underline"
+            >
+              Live site
+            </a>
           </li>
           <li>
-            <a href="https://discord.gg/SPmNWHGXAr" target="_blank" rel="noopener noreferrer" className="underline hover:no-underline">Discord</a> (bugs, feature requests, community)
+            <a
+              href="https://discord.gg/SPmNWHGXAr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:no-underline"
+            >
+              Discord
+            </a>{" "}
+            (bugs, feature requests, community)
           </li>
           <li>GitHub repo can be linked here when public.</li>
         </ul>
