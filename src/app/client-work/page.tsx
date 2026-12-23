@@ -103,8 +103,9 @@ export default function ClientWorkPage() {
           <li><strong>Embeddings & Semantic Search:</strong> Implementing embedding models and semantic search for enhanced AI functionality</li>
         </ul>
         <p className="leading-7 pt-2">
-          This website features a custom OpenAI-powered chatbot that demonstrates my AI integration approach
-          with strong prompt design and context control to provide reliable responses about my work and experience.
+          I build custom OpenAI-powered chatbots with strong prompt design and
+          context control so they can provide reliable responses about a
+          product, business, or body of work.
         </p>
       </section>
 

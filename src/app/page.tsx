@@ -4,14 +4,10 @@ import { H1 } from "@/components/ui/H1";
 import Image from "next/image";
 import raymie from "@/assets/raymie.jpg";
 import { H2 } from "@/components/ui/H2";
-import { Bot, Briefcase } from "lucide-react";
+import { Briefcase } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
-import AIChatBox from "@/components/AIChatBox";
 
 export default function Home() {
-  const [chatBoxOpen, setChatBoxOpen] = useState(false);
-
   return (
     <main className="max-w-3xl space-y-8 bg-[url('/background.png')] bg-cover bg-center bg-no-repeat px-1 py-4">
       <section className="grid grid-cols-1 items-center gap-5 sm:grid-cols-2">
@@ -78,31 +74,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <section className="space-y-2 text-center">
-        <div className="flex items-center gap-2 justify-center">
-          <button
-            onClick={() => setChatBoxOpen(true)}
-            aria-label="Open AI Chat"
-            className="flex items-center justify-center rounded-full p-1 transition-colors duration-150 hover:bg-[#31A8FF88]"
-          >
-            <Bot className="h-5 w-5 text-primary cursor-pointer" />
-          </button>
-          <H2>Ask the chatbot anything about me</H2>
-        </div>
-        <p className="text-sm sm:text-base">
-          Click the{" "}
-          <button
-            onClick={() => setChatBoxOpen(true)}
-            aria-label="Open AI Chat"
-            className="inline-flex items-center text-primary hover:underline align-middle"
-          >
-            <Bot className="inline-block h-5 w-5 cursor-pointer align-middle" />
-          </button>{" "}
-          icon above or in the navbar to open AI chat and ask anything about me.
-        </p>
-      </section>
-      <AIChatBox open={chatBoxOpen} onClose={() => setChatBoxOpen(false)} />
     </main>
   );
 }

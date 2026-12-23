@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
-import AIChatButton from "./AIChatButton";
 import { useState } from "react";
 import { MenuSquareIcon, XCircleIcon } from "lucide-react";
 import { PDFDocument } from "pdf-lib";
@@ -68,7 +67,6 @@ export default function Navbar() {
         </nav>
 
         <div className="flex hidden shrink-0 items-center gap-3 md:flex">
-          <AIChatButton  />
           <ThemeToggle />
           <button
             onClick={toggleVisibility}
@@ -124,7 +122,6 @@ export default function Navbar() {
             <NavLink href="/projects">projects</NavLink>
             <NavLink href="/about">about me</NavLink>
             <NavLink href="/social">social media</NavLink>
-            <AIChatButton />
             <ThemeToggle />
             <button
               onClick={toggleVisibility}

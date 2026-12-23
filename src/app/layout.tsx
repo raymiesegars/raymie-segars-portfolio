@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import StarsCanvas from "@/components/StarBackground";
 import { StarCanvasProvider } from "@/components/StarCanvasContext";
-
-const inter = Inter({ subsets: ["latin"] });
+import SiteChrome from "@/components/SiteChrome";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://raymiesegars.com'),
@@ -181,14 +176,9 @@ export default function RootLayout({
             dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
           />
         </head>
-        <body className="flex min-h-screen flex-col justify-between p-1">
+        <body className="min-h-screen">
           <ThemeProvider attribute="class">
-            <Navbar />
-            <main className="mx-auto px-3 py-10 ">
-              <StarsCanvas />
-              {children}
-            </main>
-            <Footer />
+            <SiteChrome>{children}</SiteChrome>
           </ThemeProvider>
         </body>
       </html>

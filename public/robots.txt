@@ -6,6 +6,8 @@ Allow: /
 Disallow: /api/
 Disallow: /_next/
 Disallow: /admin
+Disallow: /yeshibluechristmas
+Disallow: /pemaspicyrice
 
 # Sitemap location
 Sitemap: https://raymiesegars.com/sitemap.xml
@@ -18,8 +20,12 @@ User-agent: Googlebot
 Allow: /
 Disallow: /api/
 Disallow: /_next/
+Disallow: /yeshibluechristmas
+Disallow: /pemaspicyrice
 
 User-agent: Bingbot
 Allow: /
 Disallow: /api/
 Disallow: /_next/
+Disallow: /yeshibluechristmas
+Disallow: /pemaspicyrice
