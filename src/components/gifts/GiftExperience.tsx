@@ -214,16 +214,13 @@ function CouponCard({ coupon }: { coupon: GiftCoupon }) {
   return (
     <article className="gift-coupon" data-brand={coupon.brand}>
       <div className="gift-coupon-inner">
-        <div className="gift-coupon-brand">
+        <div className="gift-coupon-top">
           <p className="gift-coupon-kicker">Gift certificate</p>
-          <BrandHeader coupon={coupon} />
-          <p className="gift-coupon-detail">{coupon.detail}</p>
-        </div>
-        <div className="gift-coupon-amount">
-          <BrandIcon coupon={coupon} />
           <strong>{coupon.amount}</strong>
-          <span className="gift-coupon-serial">{coupon.serial}</span>
         </div>
+        <BrandHeader coupon={coupon} />
+        <p className="gift-coupon-detail">{coupon.detail}</p>
+        <span className="gift-coupon-serial">{coupon.serial}</span>
       </div>
     </article>
   );
@@ -245,7 +242,12 @@ function BrandHeader({ coupon }: { coupon: GiftCoupon }) {
   }
 
   if (coupon.brand === "daves") {
-    return <DavesMark className="gift-coupon-wordmark" />;
+    return (
+      <div className="gift-coupon-brand-row">
+        <DavesMark className="gift-coupon-wordmark" />
+        <DavesChickenMark className="gift-coupon-mark" />
+      </div>
+    );
   }
 
   if (coupon.brand === "overwatch") {
@@ -282,44 +284,6 @@ function BrandHeader({ coupon }: { coupon: GiftCoupon }) {
       <p>{coupon.subtitle}</p>
     </>
   );
-}
-
-function BrandIcon({ coupon }: { coupon: GiftCoupon }) {
-  if (coupon.brand === "overwatch") {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        className="gift-coupon-mark"
-        src="/gifts/overwatch-circle.svg"
-        alt=""
-      />
-    );
-  }
-
-  if (coupon.brand === "roblox") {
-    return (
-      <div className="gift-coupon-marks">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="gift-coupon-mark"
-          src="/gifts/roblox-icon-white.svg"
-          alt=""
-        />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="gift-coupon-mark"
-          src="/gifts/robux-white.svg"
-          alt=""
-        />
-      </div>
-    );
-  }
-
-  if (coupon.brand === "daves") {
-    return <DavesChickenMark className="gift-coupon-mark" />;
-  }
-
-  return null;
 }
 
 function Confetti() {

@@ -342,6 +342,8 @@
 .gift-reveal {
   justify-content: flex-start;
   gap: 22px;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 .gift-reveal-header {
@@ -371,7 +373,6 @@
   position: relative;
   overflow: hidden;
   border-radius: 22px;
-  min-height: 188px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
 }
 
@@ -379,42 +380,49 @@
 .gift-coupon::after {
   content: "";
   position: absolute;
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--gift-bg-2);
-  top: 50%;
+  top: 58px;
   z-index: 3;
 }
 
 .gift-coupon::before {
-  left: -11px;
+  left: -9px;
 }
 
 .gift-coupon::after {
-  right: -11px;
+  right: -9px;
 }
 
 .gift-coupon-inner {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  padding: 20px 22px 18px;
-  min-height: 188px;
-}
-
-.gift-coupon-brand {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  padding: 18px 20px 16px;
+}
+
+.gift-coupon-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.18);
+}
+
+.gift-coupon[data-brand="swad"] .gift-coupon-top {
+  border-bottom-color: rgba(59, 36, 20, 0.18);
 }
 
 .gift-coupon-kicker {
   margin: 0;
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   opacity: 0.8;
+  white-space: nowrap;
 }
 
 .gift-coupon h2 {
@@ -426,54 +434,51 @@
 
 .gift-coupon p {
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
-.gift-coupon-amount {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: space-between;
-  text-align: right;
-}
-
-.gift-coupon-amount strong {
-  font-size: 2.4rem;
+.gift-coupon-top strong {
+  font-size: 2.15rem;
   line-height: 1;
   font-family: var(--font-gift-serif), Georgia, serif;
+  flex: none;
 }
 
 .gift-coupon-serial {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.12em;
   opacity: 0.72;
+  white-space: nowrap;
 }
 
 .gift-coupon-mark {
-  width: 54px;
-  height: 54px;
+  width: 46px;
+  height: 46px;
   object-fit: contain;
+  flex: none;
 }
 
-.gift-coupon-marks {
+.gift-coupon-brand-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .gift-coupon-wordmark,
 .gift-coupon-logo {
-  width: min(100%, 210px);
+  display: block;
+  width: min(100%, 240px);
   height: auto;
   object-fit: contain;
 }
 
 .gift-coupon-logo-overwatch {
-  width: min(100%, 230px);
+  width: min(100%, 250px);
 }
 
 .gift-coupon-logo-roblox {
-  width: min(100%, 180px);
+  width: min(100%, 200px);
 }
 
 .gift-coupon[data-brand="overwatch"] {
@@ -510,15 +515,15 @@
 
 .gift-coupon-photo {
   width: 100%;
-  height: 72px;
+  height: 88px;
   object-fit: cover;
   object-position: center 42%;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 1px solid rgba(196, 30, 58, 0.35);
 }
 
 .gift-coupon-detail {
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .gift-redeem {
@@ -635,7 +640,11 @@
   }
 
   .gift-coupon-inner {
-    padding: 24px 28px 20px;
+    padding: 22px 26px 20px;
+  }
+
+  .gift-coupon-top strong {
+    font-size: 2.4rem;
   }
 }
 
