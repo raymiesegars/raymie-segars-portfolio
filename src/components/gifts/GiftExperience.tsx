@@ -2,14 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  DavesChickenMark,
-  DavesMark,
-  OverwatchCoinMark,
-  OverwatchMark,
-  RobloxMark,
-  RobuxMark,
-} from "./BrandMarks";
+import { DavesChickenMark, DavesMark } from "./BrandMarks";
 import type { GiftConfig, GiftCoupon } from "./giftData";
 import "./gifts.css";
 
@@ -255,6 +248,34 @@ function BrandHeader({ coupon }: { coupon: GiftCoupon }) {
     return <DavesMark className="gift-coupon-wordmark" />;
   }
 
+  if (coupon.brand === "overwatch") {
+    return (
+      <>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="gift-coupon-logo gift-coupon-logo-overwatch"
+          src="/gifts/overwatch-2-logo-light.svg"
+          alt="Overwatch 2"
+        />
+        <p>{coupon.subtitle}</p>
+      </>
+    );
+  }
+
+  if (coupon.brand === "roblox") {
+    return (
+      <>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="gift-coupon-logo gift-coupon-logo-roblox"
+          src="/gifts/roblox-wordmark-white.svg"
+          alt="Roblox"
+        />
+        <p>{coupon.subtitle}</p>
+      </>
+    );
+  }
+
   return (
     <>
       <h2>{coupon.title}</h2>
@@ -266,18 +287,30 @@ function BrandHeader({ coupon }: { coupon: GiftCoupon }) {
 function BrandIcon({ coupon }: { coupon: GiftCoupon }) {
   if (coupon.brand === "overwatch") {
     return (
-      <div style={{ display: "flex", gap: 8 }}>
-        <OverwatchMark className="gift-coupon-mark" />
-        <OverwatchCoinMark className="gift-coupon-mark" />
-      </div>
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        className="gift-coupon-mark"
+        src="/gifts/overwatch-circle.svg"
+        alt=""
+      />
     );
   }
 
   if (coupon.brand === "roblox") {
     return (
-      <div style={{ display: "flex", gap: 8 }}>
-        <RobloxMark className="gift-coupon-mark" />
-        <RobuxMark className="gift-coupon-mark" />
+      <div className="gift-coupon-marks">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="gift-coupon-mark"
+          src="/gifts/roblox-icon-white.svg"
+          alt=""
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="gift-coupon-mark"
+          src="/gifts/robux-white.svg"
+          alt=""
+        />
       </div>
     );
   }

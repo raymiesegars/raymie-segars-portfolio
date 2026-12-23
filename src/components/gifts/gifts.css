@@ -452,11 +452,28 @@
 .gift-coupon-mark {
   width: 54px;
   height: 54px;
+  object-fit: contain;
 }
 
-.gift-coupon-wordmark {
+.gift-coupon-marks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gift-coupon-wordmark,
+.gift-coupon-logo {
   width: min(100%, 210px);
   height: auto;
+  object-fit: contain;
+}
+
+.gift-coupon-logo-overwatch {
+  width: min(100%, 230px);
+}
+
+.gift-coupon-logo-roblox {
+  width: min(100%, 180px);
 }
 
 .gift-coupon[data-brand="overwatch"] {
